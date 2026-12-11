@@ -5,8 +5,8 @@ A romance-comedy gacha series in the style of Kaguya-sama. Two genius students, 
 Use the project skill `.claude/skills/gacha-animator/SKILL.md` for any editing, posing, movement or effects work.
 
 ## Layout
-- `engine/build_mate_in_one.py`: shot list and renderer for Episode 1 (cold open, Act 1, Act 2)
-  - `python engine/build_mate_in_one.py` renders `renders/Mate_in_One_Ep1_Act1-2.mp4` (frames on all cores; audio mixed in numpy)
+- `engine/build_mate_in_one.py`: shot list and renderer for all of Episode 1 (cold open, Acts 1–3, stinger)
+  - `python engine/build_mate_in_one.py` renders `renders/Mate_in_One_Ep1.mp4` (frames on all cores; audio mixed in numpy; about 7 min)
   - `python engine/build_mate_in_one.py 12 45.5` saves stills at those seconds into `renders/` instead
 - `assets/characters/<char>_<pose>.jpg`: green-screen screenshots
 - `assets/backgrounds/*.jpg`: council room, hallway, school day and night, both bedrooms, two night streets
@@ -27,8 +27,9 @@ Needs Python 3 with pillow, numpy and scipy, plus ffmpeg. The fonts are Poppins 
 
 ## Status
 - Done: cold open (0:00–0:40) and all of Act 1 through "Zero moves" (ends at about 2:01). Unchanged from the approved render.
-- Done (first pass, awaiting review): Act 2, "The Matchmaker" (2:01–3:54). "THAT NIGHT..." card, Aiden's room, @TheMatchmaker chat, Sera's room, split screen, Matchmaker dark room, "NEXT MORNING" hallway, ends on Aiden's facepalm and TO BE CONTINUED.
-- Audio is now mixed in numpy (`build_audio`). Act 1 music levels match the approved render. Act 2: piano continues under the night scenes, drone for the Matchmaker, comedy song returns in the hallway. Synthesized SFX per shot in the `sfx` field: typing, send, ding, shatter, buzzer, sad trombone, thump, sting, twinkle, pop, bell, drone.
+- Done (first pass, awaiting review): Act 2, "The Matchmaker" (2:01–3:52). "THAT NIGHT..." card, Aiden's room, @TheMatchmaker chat, Sera's room, split screen, Matchmaker dark room, "NEXT MORNING" hallway, ends on Aiden's facepalm.
+- Done (first pass, awaiting review): Act 3, "The Heist" (3:52–5:12) and the stinger (5:12–5:32). "THAT EVENING..." card, sneak-in, grabbing hands freeze, Theo and Juno, "SATURDAY, 7:00 PM" split, "MONDAY", popcorn reveal, whiteout, full-screen scoreboard, Matchmaker's two chats marked Seen, pawn on the board, TO BE CONTINUED. Total 5:32 (script target was 10:00; voices and longer holds will stretch it).
+- Audio is now mixed in numpy (`build_audio`). Act 1 music levels match the approved render. Act 2: piano continues under the night scenes, drone for the Matchmaker, comedy song returns in the hallway. Act 3: synthesized heist pluck loop (`heist()`, stand-in for spy music), piano from Theo's invite, silence on Monday, comedy song from the popcorn entrance, comedy song again as the ending theme. Synthesized SFX per shot in the `sfx` field: typing, send, ding, shatter, buzzer, trombone, thump, sting, twinkle, pop, bell, drone, tick (optionally slowing), creak, thud, orch, crickets, sigh, scratch, fanfare, clack.
 - No voices yet. Subtitles stand in for dialogue. When Applio voice lines arrive (one file per line, numbered), re-time the shots to them and drive the lip-flap from audio.
 
 ## Act 2 stand-ins (swap when the real poses arrive)
@@ -38,8 +39,15 @@ Needs Python 3 with pillow, numpy and scipy, plus ffmpeg. The fonts are Poppins 
 - Matchmaker room: hands, phones and shoulders drawn in code.
 - Still wanted from the user: Aiden phone + sweating, Sera phone + happy + **mouth-open neutral**, Kit leaning, Theo saluting.
 
-## Next: Act 3 (the Heist), see the script
-Needs: council room evening, Juno crouching, Theo army crawl, Theo nervous smile, Juno tiny blush, Theo with popcorn bucket, Aiden and Sera jaw drop / white-out eyes, the stinger silhouette. Spy/heist music and soft piano.
+## Act 3 stand-ins
+- Juno "crouching" = `walk` pose, small, dark room. Theo army crawl = `neutral` rotated 90° (actor `rot`).
+- The two grabbing hands, the popcorn bucket (`POPCORN`, held via the hand anchor with `tix=POPCORN`) and Juno's blush (`JUNO_BLUSH`, screen position for that framing) are drawn.
+- Jaw-drop "white-out eyes" = `shock` / `bigeyes` + desaturated white wash. Theo nervous smile = `neutral` with a wobble.
+- Still wanted: Juno crouch + blush, Theo crawl + nervous + popcorn hold, Aiden and Sera jaw drop, real heist and ending music.
+
+## Next
+- User review of Acts 2–3, then swap in real poses and voice lines.
+- Episode 2 (school festival) teased by the stinger.
 
 ## Conventions
 - Characters face each other in conversations: mirror whoever is on the right.
